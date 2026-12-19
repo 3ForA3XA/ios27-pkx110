@@ -12,17 +12,36 @@ from kernel_target import check_object
 
 
 def main():
+    # build-xnu-4k-baseline.sh already validates the EARLY/BOOT_PROGRESS matrix
+    # (EARLY=1 needs BOOT_PROGRESS+ArmCpu+ArmDTPlatform; EARLY=0 with
+    # BOOT_PROGRESS=1 needs the audited source-storage build). This archive is
+    # force-loaded whenever BOOT_PROGRESS=1, so it must also be produced for
+    # EARLY=0: the boot console without the early framebuffer/logo path.
     if any(os.environ.get(name) != '1' for name in
-           ('XNU_EARLY_BOOT_PROGRESS', 'XNU_ARM_DT_PLATFORM', 'XNU_ARMCPU')):
-        raise SystemExit('13T boot progress requires early progress, ArmDTPlatform and ArmCpu')
+           ('XNU_ARM_DT_PLATFORM', 'XNU_ARMCPU')):
+        raise SystemExit('boot progress requires ArmDTPlatform and ArmCpu')
+    early = os.environ.get('XNU_EARLY_BOOT_PROGRESS') == '1'
     root = Path(__file__).resolve().parents[1]
     compile_command = runpy.run_path(str(root / 'scripts/build-arm-platform.py'))['compile_command']
     recipe = root / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/startup.o.json'
     record = json.loads(recipe.read_text().strip().rstrip(','))
     output = root / 'build/boot-progress'
     output.mkdir(parents=True, exist_ok=True)
-    subprocess.run(['python3', root / 'scripts/prepare-boot-logo.py',
-                    root / '../../../../ipsw/21H461/applelogo@2732~ipad.im4p', output / 'BootLogo.h'], check=True)
+    if early:
+        subprocess.run(['python3', root / 'scripts/prepare-boot-logo.py',
+                        root / '../../../../ipsw/21H461/applelogo@2732~ipad.im4p', output / 'BootLogo.h'], check=True)
+    else:
+        # EARLY=0: no early framebuffer console, so no logo is ever rendered.
+        # BootProgress.c still includes BootLogo.h and compiles render_boot_logo(),
+        # but geometry() rejects a 0x0 logo, so a zero-sized placeholder keeps the
+        # translation unit building without the iOS18-pinned 21H461 im4p.
+        (output / 'BootLogo.h').write_text(
+            '// Placeholder: EARLY=0, no early logo drawn.\n'
+            '#define BOOT_LOGO_WIDTH 0\n'
+            '#define BOOT_LOGO_HEIGHT 0\n'
+            '#define BOOT_LOGO_X 0\n'
+            '#define BOOT_LOGO_Y 0\n'
+            'static const unsigned char boot_logo[] = {0};\n')
     source = root / 'drivers/BootProgress'
     # BootProgress.c, plus RamoopsLog.c (the persistent ramoops log and the timed warm reset: pagani-ramoops,
     # pagani-reset-after, pagani-panic-reset), GunyahWdog.c (pagani-wdog: the hypervisor watchdog that resets a hung
@@ -50,7 +69,7 @@ def main():
                     command += [value, define]
             elif not value.startswith(('-DXNU_BOOT_PROGRESS=', '-DXNU_EARLY_BOOT_PROGRESS=')):
                 command.append(value)
-        command += ['-DXNU_BOOT_PROGRESS=1', '-DXNU_EARLY_BOOT_PROGRESS=1',
+        command += ['-DXNU_BOOT_PROGRESS=1', f'-DXNU_EARLY_BOOT_PROGRESS={int(early)}',
                     '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-mgeneral-regs-only', '-fno-jump-tables',
                     '-I' + str(root / 'drivers/PaganiDarwinBoot/DarwinBootPkg/Driver'), '-I' + str(output)]
         subprocess.run(command, cwd=record['directory'], check=True)
