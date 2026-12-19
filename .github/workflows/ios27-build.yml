@@ -128,7 +128,20 @@ jobs:
 
       - name: Build firmware (Mu-Silicium oneplus13tPkg)
         id: firmware
-        run: python3 ./unixnu build firmware --uefi "$UNIXNU_UEFI"
+        run: |
+          # EDK II's DirCache indexes only WORKSPACE (mu-silicium), so [Components]
+          # can resolve "DarwinBootPkg/Driver/DarwinBoot.inf" ONLY from a real
+          # directory at the WORKSPACE root. Re-create it here (not just in the
+          # setup step) so a lost cross-step copy cannot break the build, and print
+          # the tree so any future failure is self-diagnosing.
+          rm -rf "$UNIXNU_UEFI/DarwinBootPkg"
+          cp -r "$UNIXNU_DEVICE/drivers/PaganiDarwinBoot/DarwinBootPkg" "$UNIXNU_UEFI/DarwinBootPkg"
+          test -f "$UNIXNU_UEFI/DarwinBootPkg/Driver/DarwinBoot.inf" || { echo "::error::DarwinBootPkg stage failed"; exit 1; }
+          echo "== mu-silicium top-level =="
+          ls -1 "$UNIXNU_UEFI"
+          echo "== DarwinBootPkg tree =="
+          find "$UNIXNU_UEFI/DarwinBootPkg" -maxdepth 2 -type f
+          python3 ./unixnu build firmware --uefi "$UNIXNU_UEFI"
 
       - name: Build payload
         id: payload
