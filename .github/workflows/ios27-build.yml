@@ -52,6 +52,9 @@ jobs:
       UNIXNU_DEVICE: ${{ github.workspace }}/device
       UNIXNU_IPSW: ${{ inputs.ipsw_url }}
       UNIXNU_UEFI: ${{ github.workspace }}/mu-silicium
+      # prepare-xnu-source.py / fetch scripts send this to api.github.com only,
+      # avoiding the shared anonymous quota that hosted runners exhaust (HTTP 403).
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Check out framework (flattened, patches applied)
         uses: actions/checkout@v4
