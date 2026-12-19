@@ -128,25 +128,7 @@ jobs:
 
       - name: Build firmware (Mu-Silicium oneplus13tPkg)
         id: firmware
-        run: |
-          # EDK II error 000E: a [Components] INF must resolve from a PACKAGES_PATH root.
-          # On the runner, the mu-silicium WORKSPACE root copy is NOT indexed for
-          # "DarwinBootPkg/Driver/DarwinBoot.inf", while tree/package (PACKAGES_PATH[2])
-          # works (UniXNUPkg resolves from there — only DarwinBootPkg is reported missing).
-          # Stage DarwinBootPkg into BOTH roots so every lookup path is covered.
-          SRC="$UNIXNU_DEVICE/drivers/PaganiDarwinBoot/DarwinBootPkg"
-          rm -rf "$UNIXNU_UEFI/DarwinBootPkg"
-          cp -r "$SRC" "$UNIXNU_UEFI/DarwinBootPkg"
-          TREE=$(find out -type d -name tree | head -1)
-          test -n "$TREE" || { echo "::error::tree dir not found"; exit 1; }
-          mkdir -p "$TREE/package"
-          rm -rf "$TREE/package/DarwinBootPkg"
-          cp -r "$SRC" "$TREE/package/DarwinBootPkg"
-          test -f "$UNIXNU_UEFI/DarwinBootPkg/Driver/DarwinBoot.inf" || { echo "::error::stage at uefi failed"; exit 1; }
-          test -f "$TREE/package/DarwinBootPkg/Driver/DarwinBoot.inf" || { echo "::error::stage at tree failed"; exit 1; }
-          echo "== staged DarwinBootPkg roots =="
-          ls -d "$UNIXNU_UEFI/DarwinBootPkg" "$TREE/package/DarwinBootPkg"
-          python3 ./unixnu build firmware --uefi "$UNIXNU_UEFI"
+        run: python3 ./unixnu build firmware --uefi "$UNIXNU_UEFI"
 
       - name: Build payload
         id: payload

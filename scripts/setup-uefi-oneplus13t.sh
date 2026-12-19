@@ -106,7 +106,10 @@ def add(text, anchor, line):
     return text.replace(anchor, anchor + "\n  " + line, 1)
 d = dsc.read_text()
 for inf, _ in mods:
-    d = add(d, "[Components]", "INF " + inf)
+    # EDK2 [Components] entries are bare INF paths; the parser treats the whole
+    # line as the module path, so an "INF " prefix becomes part of the filename
+    # and triggers error 000E. Only FDF [FV] sections use the "INF " keyword.
+    d = add(d, "[Components]", inf)
 dsc.write_text(d)
 f = fdf.read_text()
 for inf, _ in mods:
