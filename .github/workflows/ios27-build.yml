@@ -110,6 +110,11 @@ jobs:
           chmod +x scripts/setup-uefi-oneplus13t.sh
           ./scripts/setup-uefi-oneplus13t.sh "$UNIXNU_UEFI" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/patches/uefi-mu-silicium-oneplus13t.patch"
 
+      - name: Fetch IPSW kernelcache (24A446)
+        # build kernel is given an explicit --kernelcache path, so the CLI does not
+        # fetch it implicitly. Extract KernelCache (and friends) from UNIXNU_IPSW first.
+        run: python3 ./unixnu ipsw fetch
+
       - name: Build kernel (arm64e, 24A446)
         id: kernel
         run: |
