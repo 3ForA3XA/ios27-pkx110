@@ -62,6 +62,20 @@ if [ -n "$UEFI_PATCH" ] && [ -f "$UEFI_PATCH" ]; then
   git -C "$MU" apply "$UEFI_PATCH" && echo "uefi patch applied" || echo "WARNING: uefi patch failed to apply"
 fi
 
+# board.toml [firmware].patches applies Resources/MuPatches/OnePlus13T.patch to
+# Mu_Basecore (edk2) for the build. The public Mu-Silicium checkout does not ship
+# this file; it is the WARN-level DXE/BDS/PSCI trace from the framework patch.
+# Stage it at the path firmware.py expects, before `build firmware` runs.
+echo "== Stage Mu_Basecore DXE/BDS/PSCI trace patch (board.toml firmware.patches) =="
+TRACE_PATCH="$UNIXNU/patches/mu-basecore-dxe-trace.patch"
+if [ -f "$TRACE_PATCH" ]; then
+  mkdir -p "$MU/Resources/MuPatches"
+  cp "$TRACE_PATCH" "$MU/Resources/MuPatches/OnePlus13T.patch"
+  echo "staged OnePlus13T.patch from $TRACE_PATCH"
+else
+  echo "WARNING: $TRACE_PATCH missing; board.toml firmware.patches would fail"
+fi
+
 echo "== Wire UniXNU + DarwinBoot modules into the board package =="
 # These are the standard uefi-sheng style hooks: add the four INF modules to the
 # DSC/FV and the APRIORI/DXE include lists. Kept idempotent via grep guards.
