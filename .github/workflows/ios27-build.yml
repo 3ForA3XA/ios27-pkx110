@@ -1,0 +1,132 @@
+name: iOS 27 (24A446) OnePlus 13T kernel build
+
+# Target: build the arm64e iPadOS 27 (24A446) kernel for OnePlus 13T PKX110.
+# Runs on macos-26 (Xcode 26.6 with ld-classic, required for arm64e).
+# The device layer is a separate repo (3ForA3XA/ios27-pkx110-device).
+# NOTE: this builds the kernel + prelink only. Producing a flashable boot.img additionally
+# needs the Mu-Silicium UEFI FD (inputs/UEFI-Pagani_SM8750), which is NOT public.
+
+on:
+  workflow_dispatch:
+    inputs:
+      device_ref:
+        description: Device repo ref
+        required: true
+        default: main
+      xcode:
+        description: Xcode version on macos-26
+        required: true
+        default: "26.6"
+      ipsw_url:
+        description: iPadOS 27.0.1 24A446 IPSW URL (kernelcache source)
+        required: false
+        default: "https://updates.cdn-apple.com/2026FallFCS/6074e110-d48d-40c2-b0e8-b611520941a3/iPad17,1,iPad17,2,iPad17,3,iPad17,4_27.0.1_24A446_Restore.ipsw"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios27-kernel-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 360
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_${{ inputs.xcode }}.app/Contents/Developer
+      UNIXNU_DEVICE: ${{ github.workspace }}/device
+      UNIXNU_IPSW: ${{ inputs.ipsw_url }}
+    steps:
+      - name: Check out framework (flattened, patches applied)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check out device layer
+        uses: actions/checkout@v4
+        with:
+          repository: 3ForA3XA/ios27-pkx110-device
+          ref: ${{ inputs.device_ref }}
+          path: device
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Check inputs
+        id: check
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [ -f device/board.toml ] || fail "device/board.toml missing"
+          [ -f device/configs/oneplus13t_ipados27_defconfig ] || fail "defconfig missing"
+          [ -d "$DEVELOPER_DIR" ] || fail "Xcode not found; installed: $(printf '%s ' /Applications/Xcode_*.app)"
+          echo "Xcode: $(xcodebuild -version | head -n 1)"
+          echo "SDK: $(xcrun --sdk iphoneos --show-sdk-version)"
+
+      - name: Install host tools
+        run: |
+          brew install llvm lld mtools dtc
+          if ! command -v unifdef >/dev/null; then
+            brew install unifdef
+            echo "$(brew --prefix unifdef)/bin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Report toolchain
+        run: |
+          sw_vers
+          uname -m
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          clang --version | head -1
+          python3 --version
+          df -h "$GITHUB_WORKSPACE"
+
+      - name: Defconfig
+        run: python3 ./unixnu defconfig oneplus13t_ipados27_defconfig -D device
+
+      - name: Build kernel (arm64e, 24A446)
+        id: kernel
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 ./unixnu build kernel -D device -j 6
+
+      - name: Collect logs
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          find out -name '*.log' -type f 2>/dev/null | while read f; do
+            cp "$f" "$RUNNER_TEMP/logs/$(basename "$f")" 2>/dev/null || true
+          done
+          echo "collected $(ls "$RUNNER_TEMP/logs" | wc -l) logs"
+
+      - name: Upload kernel + logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios27-kernel-${{ github.run_attempt }}
+          path: |
+            out/oneplus13t/**/kernel/kernel.macho
+            ${{ runner.temp }}/logs/*
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "## iOS 27 kernel build" >> "$GITHUB_STEP_SUMMARY"
+          echo "kernel: ${{ steps.kernel.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Note: boot.img needs private Mu-Silicium UEFI FD (not public)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Clean proprietary inputs
+        if: always()
+        run: rm -rf out/ipsw out/*/tree/.cache/firmware device/.cache/firmware
