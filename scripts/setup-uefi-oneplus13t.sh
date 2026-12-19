@@ -77,6 +77,18 @@ else
 fi
 
 echo "== Wire UniXNU + DarwinBoot modules into the board package =="
+# DarwinBootPkg is a device-layer driver. The DSC references it as
+# "DarwinBootPkg/Driver/DarwinBoot.inf", which EDK2 resolves against the first
+# PACKAGES_PATH entry ({uefi} = mu-silicium root). Stage the real package there
+# so resolution does not depend on the tree/ symlink layout.
+DEVICE_DIR="$UNIXNU/device"
+if [ -d "$DEVICE_DIR/drivers/PaganiDarwinBoot/DarwinBootPkg" ]; then
+  rm -rf "$MU/DarwinBootPkg"
+  cp -r "$DEVICE_DIR/drivers/PaganiDarwinBoot/DarwinBootPkg" "$MU/DarwinBootPkg"
+  echo "staged DarwinBootPkg at $MU/DarwinBootPkg"
+else
+  echo "WARNING: device DarwinBootPkg not found at $DEVICE_DIR/drivers/PaganiDarwinBoot/DarwinBootPkg"
+fi
 # These are the standard uefi-sheng style hooks: add the four INF modules to the
 # DSC/FV and the APRIORI/DXE include lists. Kept idempotent via grep guards.
 python3 - "$DST" "$UNIXNU" <<'PY'
