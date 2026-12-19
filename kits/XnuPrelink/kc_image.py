@@ -138,15 +138,12 @@ class Image:
             struct.unpack_from('<7I', self.data, dataoff)
         if imports:
             # Diagnose which symbols became chained imports (weak symbols whose
-            # address is taken). imports_format low byte: 1=DYLD_CHAINED_IMPORT,
-            # 2=DYLD_CHAINED_IMPORT_ADDEND, 3=DYLD_CHAINED_IMPORT_ADDEND64.
+            # address is taken). dyld_chained_import: lib_ordinal:8, weak_import:1,
+            # name_offset:23 -> name_offset is word >> 9, relative to symbols_offset.
             names = []
-            fmt = imports_format & 0xff
-            stride = 8 if fmt == 2 else (16 if fmt == 3 else 4)
             for i in range(imports):
-                ordinal_weak_name, = struct.unpack_from('<I', self.data, dataoff + imports_offset + stride * i)
-                name_off = ordinal_weak_name & 0x7fffff
-                start = dataoff + symbols_offset + name_off
+                word, = struct.unpack_from('<I', self.data, dataoff + imports_offset + 4 * i)
+                start = dataoff + symbols_offset + (word >> 9)
                 end = self.data.find(b'\0', start)
                 names.append(self.data[start:end if end >= 0 else start + 1].decode('utf-8', 'replace'))
             raise ValueError('Chained fixup imports are not supported: ' + ', '.join(names))
