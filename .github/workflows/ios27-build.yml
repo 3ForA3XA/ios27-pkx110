@@ -132,7 +132,11 @@ jobs:
 
       - name: Build payload
         id: payload
-        run: python3 ./unixnu build payload --uefi "$UNIXNU_UEFI"
+        # Bring-up identity: unique-chip-id is a nonzero u64 platform seed carried in
+        # the FDT (not hardware-bound). It is deliberately not stored in any repo;
+        # a fixed value lets the first image boot. Data seed is deferred: the defconfig
+        # sets OWNER_DATA_MOUNT=n so the payload does not require a .dbr seed yet.
+        run: python3 ./unixnu build payload --uefi "$UNIXNU_UEFI" --unique-chip-id 0x504B5831313031
 
       - name: Pack boot.img
         id: bootimg
