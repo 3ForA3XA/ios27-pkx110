@@ -109,7 +109,10 @@ jobs:
 
       - name: Build kernel (arm64e, 24A446)
         id: kernel
-        run: python3 ./unixnu build kernel -D device --kernelcache out/ipsw/24A446/kernelcache.decompressed -j 6
+        run: |
+          python3 ./unixnu build kernel -D device \
+            --local-module soc:sm8750=device/soc/sm8750 \
+            --kernelcache out/ipsw/24A446/kernelcache.decompressed -j 6
 
       - name: Build package
         id: package
