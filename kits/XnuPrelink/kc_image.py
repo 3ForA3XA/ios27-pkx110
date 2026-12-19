@@ -134,9 +134,22 @@ class Image:
         if not found:
             return {}
         dataoff, _ = struct.unpack_from('<II', self.data, found[0] + 8)
-        _, starts_offset, _, _, imports, _, _ = struct.unpack_from('<7I', self.data, dataoff)
+        _, starts_offset, imports_offset, symbols_offset, imports, imports_format, _ = \
+            struct.unpack_from('<7I', self.data, dataoff)
         if imports:
-            raise ValueError('Chained fixup imports are not supported')
+            # Diagnose which symbols became chained imports (weak symbols whose
+            # address is taken). imports_format low byte: 1=DYLD_CHAINED_IMPORT,
+            # 2=DYLD_CHAINED_IMPORT_ADDEND, 3=DYLD_CHAINED_IMPORT_ADDEND64.
+            names = []
+            fmt = imports_format & 0xff
+            stride = 8 if fmt == 2 else (16 if fmt == 3 else 4)
+            for i in range(imports):
+                ordinal_weak_name, = struct.unpack_from('<I', self.data, dataoff + imports_offset + stride * i)
+                name_off = ordinal_weak_name & 0x7fffff
+                start = dataoff + symbols_offset + name_off
+                end = self.data.find(b'\0', start)
+                names.append(self.data[start:end if end >= 0 else start + 1].decode('utf-8', 'replace'))
+            raise ValueError('Chained fixup imports are not supported: ' + ', '.join(names))
         table = dataoff + starts_offset
         count, = struct.unpack_from('<I', self.data, table)
         result = {}
