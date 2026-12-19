@@ -683,3 +683,288 @@ build_stage = "embedded"
 build = []
 outputs = []
 
+
+[[component]]
+id = "ShengPlatformPower"
+kind = "driver"
+function = "ShengPlatformPower community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/ShengPlatformPower"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["ShengPlatformPower.cpp"]
+runtime_identifiers = ["ShengPlatformPower"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "Stage7Probe"
+kind = "driver"
+function = "Stage7Probe community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/Stage7Probe"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["Stage7Probe.cpp"]
+runtime_identifiers = ["Stage7Probe"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiInput"
+kind = "driver"
+function = "PaganiInput community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiInput"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["Buttons.h", "Drv2Lock.h", "HidEvents.h", "InputScript.h", "Mapping.h", "PaganiInput.cpp", "Reports.h", "S3910.c", "S3910.h"]
+runtime_identifiers = ["PaganiInput"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiPanel"
+kind = "driver"
+function = "PaganiPanel community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiPanel"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["PaganiPanel.cpp", "PanelBrightness.h", "PanelPower.h", "PanelProbe.h"]
+runtime_identifiers = ["PaganiPanel"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "Adreno830"
+kind = "driver"
+function = "Adreno830 community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/Adreno830"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["A830Cp.cpp", "A830Cp.h", "A830Dcvs.cpp", "A830Dcvs.h", "A830Fence.cpp", "A830Fence.h", "A830Gmu.cpp", "A830Gmu.h", "A830GmuFirmware.cpp", "A830GmuFirmware.h", "A830Hfi.cpp", "A830Hfi.h", "A830HwInit.h", "A830Irq.cpp", "A830Irq.h", "A830PowerState.cpp", "A830PowerState.h", "A830Profile.h", "A830Recovery.cpp", "A830Recovery.h", "A830Regs.h", "A830Sched.h", "A830SelfTest.cpp", "A830SelfTest.h", "A830Smmu.cpp", "A830Smmu.h", "A830Trace.h", "A830Votes.cpp", "A830Votes.h", "A830Zap.cpp", "A830Zap.h", "Adreno830Board.h", "Adreno830Device.h", "Adreno830Start.cpp", "Adreno830Start.h", "Adreno830Status.cpp", "Adreno830Status.h", "NativeAdrenoABI.h", "NativeAdrenoAccelerator.cpp", "NativeAdrenoBoard.cpp"]
+runtime_identifiers = ["Adreno830"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiAdsp"
+kind = "driver"
+function = "PaganiAdsp community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiAdsp"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["AdspCore.c", "AdspCore.h", "AdspFirmware.c", "AdspFirmware.h", "AdspPlatform.c", "AdspPlatform.h", "AdspQrtr.c", "AdspUtil.h", "FatVolume.c", "FatVolume.h", "PaganiAdsp.cpp", "PaganiAdsp.h", "QcomGlink.c", "QcomGlink.h", "QcomMdt.c", "QcomMdt.h", "QcomQrtr.c", "QcomQrtr.h", "QcomSmem.c", "QcomSmem.h", "QcomSmp2p.c", "QcomSmp2p.h"]
+runtime_identifiers = ["PaganiAdsp"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiAudio"
+kind = "driver"
+function = "PaganiAudio community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiAudio"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["PaganiAudio.cpp", "PaganiAudioAbi.h", "PaganiAudioEngine.c", "PaganiAudioEngine.h", "PaganiAudioHaptics.c", "PaganiAudioHaptics.h", "PaganiAudioService.cpp"]
+runtime_identifiers = ["PaganiAudio"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiBattery"
+kind = "driver"
+function = "PaganiBattery community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiBattery"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["BatteryBattmgr.c", "BatteryBattmgr.h", "BatteryCore.c", "BatteryCore.h", "BatteryGauge.c", "BatteryGauge.h", "BatteryI2c.c", "BatteryI2c.h", "BatteryProps.c", "BatteryProps.h", "BatterySpmi.c", "BatterySpmi.h", "BatteryText.h", "BatteryUsb.c", "BatteryUsb.h", "PaganiBattery.cpp", "PaganiBattery.h", "PaganiBatteryService.cpp"]
+runtime_identifiers = ["PaganiBattery"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiHaptics"
+kind = "driver"
+function = "PaganiHaptics community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiHaptics"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["HapticsCore.c", "HapticsCore.h", "HapticsIos.c", "HapticsIos.h", "HapticsRegs.h", "HapticsSpmi.c", "HapticsSpmi.h", "HapticsText.h", "PaganiHaptics.cpp", "PaganiHaptics.h", "PaganiHapticsBoard.h", "PaganiHapticsIos.cpp"]
+runtime_identifiers = ["PaganiHaptics"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiSensors"
+kind = "driver"
+function = "PaganiSensors community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiSensors"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["PaganiSensors.cpp", "PaganiSensors.h", "PaganiSensorsHid.cpp", "PaganiSensorsRpc.cpp", "SensorsCore.c", "SensorsCore.h", "SensorsFixed.c", "SensorsFixed.h", "SensorsHid.c", "SensorsHid.h", "SensorsKernel.h", "SensorsOrient.c", "SensorsOrient.h", "SensorsPack.c", "SensorsPack.h", "SensorsPb.c", "SensorsPb.h", "SensorsRpc.c", "SensorsRpc.h", "SensorsSsc.c", "SensorsSsc.h", "SensorsText.h"]
+runtime_identifiers = ["PaganiSensors"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiSpeaker"
+kind = "driver"
+function = "PaganiSpeaker community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiSpeaker"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["GeniI2c.c", "GeniI2c.h", "PaganiGpr.c", "PaganiGpr.h", "PaganiReach.c", "PaganiReach.h", "PaganiSpeaker.cpp", "SpeakerBackend.c", "SpeakerBackend.h", "SpeakerBoard.h", "SpeakerCore.c", "SpeakerCore.h", "SpeakerHw.c", "SpeakerHw.h", "SpeakerLimit.c", "SpeakerLimit.h", "SpeakerSmmu.h", "SpeakerTone.c", "SpeakerTone.h", "Tfa9873.c", "Tfa9873.h"]
+runtime_identifiers = ["PaganiSpeaker"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiWifi"
+kind = "driver"
+function = "PaganiWifi community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiWifi"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["FatVolume.c", "FatVolume.h", "MhiBoot.c", "MhiBoot.h", "PaganiWifi.cpp", "PaganiWifi.h", "PaganiWifiNet.cpp", "PaganiWifiTables.h", "WifiApple80211.h", "WifiBringup.cpp", "WifiBringup.h", "WifiDma.c", "WifiDma.h", "WifiFat.c", "WifiFat.h", "WifiFirmware.c", "WifiFirmware.h", "WifiMhiLoad.c", "WifiMhiLoad.h", "WifiPmic.c", "WifiPmic.h", "WifiRddm.c", "WifiRddm.h", "WifiUtil.h"]
+runtime_identifiers = ["PaganiWifi"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiBt"
+kind = "driver"
+function = "PaganiBt community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiBt"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["BtBridge.c", "BtBridge.h", "BtBringup.c", "BtBringup.h", "BtDownload.c", "BtDownload.h", "BtFat.c", "BtFat.h", "BtFirmware.c", "BtFirmware.h", "BtGeni.c", "BtGeni.h", "BtH4.c", "BtH4.h", "BtIbs.c", "BtIbs.h", "BtPmic.c", "BtPmic.h", "BtStandIn.c", "BtStandIn.h", "BtTlv.c", "BtTlv.h", "BtUtil.h", "FatVolume.c", "FatVolume.h", "PaganiBt.cpp", "PaganiBt.h", "PaganiBtBoard.h", "PaganiBtHost.cpp", "PaganiBtHost.h"]
+runtime_identifiers = ["PaganiBt"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiCamera"
+kind = "driver"
+function = "PaganiCamera community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiCamera"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["CamBringup.c", "CamBringup.h", "CamCci.c", "CamCci.h", "CamPmic.c", "CamPmic.h", "CamUtil.h", "PaganiCamera.cpp", "PaganiCamera.h", "PaganiCameraBoard.h", "PaganiCameraIos.cpp"]
+runtime_identifiers = ["PaganiCamera"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "PaganiTorch"
+kind = "driver"
+function = "PaganiTorch community implementation"
+scope = "community"
+repository = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+revision = "14f50fce9778a8bb19ec6b0b7dc199863526c996"
+path = "drivers/PaganiTorch"
+hardware = ["OnePlus 13T PKX110"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["See the OnePlus 13T porting record for inputs and verification limits"]
+verified_devices = []
+dependencies = []
+source_files = ["PaganiTorch.cpp", "PaganiTorch.h", "PaganiTorchBoard.h", "PaganiTorchIos.cpp", "PaganiTorchSysctl.c", "TorchCore.c", "TorchCore.h", "TorchIos.c", "TorchIos.h", "TorchRegs.h", "TorchSpmi.c", "TorchSpmi.h", "TorchText.h"]
+runtime_identifiers = ["PaganiTorch"]
+build_stage = "embedded"
+build = []
+outputs = []
