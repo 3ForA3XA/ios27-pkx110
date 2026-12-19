@@ -28,23 +28,26 @@ cp -r "$SRC" "$DST"
 for f in "$DST"/pagani.*; do mv "$f" "${f/pagani/oneplus13t}"; done
 
 # Patch the platform identity: pagani (OnePlus 13 / CPH2723) -> 13T (PKX110).
+# Use Python for in-place rewrites: BSD sed (macOS runners) requires an extension
+# argument after -i while GNU sed does not; Python is portable across both.
 DSC="$DST/oneplus13t.dsc"
 FDF="$DST/oneplus13t.fdf"
-sed -i \
-  -e 's/PLATFORM_NAME *= *pagani/PLATFORM_NAME                  = oneplus13t/' \
-  -e 's/OUTPUT_DIRECTORY *= *Build\/paganiPkg/OUTPUT_DIRECTORY               = Build\/oneplus13tPkg/' \
-  -e 's/FLASH_DEFINITION *= *paganiPkg\/pagani.fdf/FLASH_DEFINITION               = oneplus13tPkg\/oneplus13t.fdf/' \
-  -e 's/paganiPkg\/Library/oneplus13tPkg\/Library/g' \
-  -e 's/"13s"/"13T"/' \
-  -e 's/"pagani"/"PKX110"/' \
-  -e 's/"CPH2723"/"PKX110"/' \
-  -e 's/"24875"/"24821"/' \
-  "$DSC"
-sed -i 's/paganiPkg/oneplus13tPkg/g' "$FDF"
-
-# DeviceBuild.py: register the new package/scope.
 DB="$DST/DeviceBuild.py"
-sed -i -e 's/"paganiPkg"/"oneplus13tPkg"/g' -e "s/'pagani'/'oneplus13t'/g" "$DB"
+python3 - "$DSC" "$FDF" "$DB" <<'PY'
+import sys, pathlib, re
+dsc, fdf, db = (pathlib.Path(p) for p in sys.argv[1:4])
+t = dsc.read_text()
+t = re.sub(r'PLATFORM_NAME\s*=\s*pagani', 'PLATFORM_NAME                  = oneplus13t', t)
+t = re.sub(r'OUTPUT_DIRECTORY\s*=\s*Build/paganiPkg', 'OUTPUT_DIRECTORY               = Build/oneplus13tPkg', t)
+t = re.sub(r'FLASH_DEFINITION\s*=\s*paganiPkg/pagani\.fdf', 'FLASH_DEFINITION               = oneplus13tPkg/oneplus13t.fdf', t)
+t = t.replace('paganiPkg/Library', 'oneplus13tPkg/Library')
+t = t.replace('"13s"', '"13T"').replace('"pagani"', '"PKX110"')
+t = t.replace('"CPH2723"', '"PKX110"').replace('"24875"', '"24821"')
+dsc.write_text(t)
+fdf.write_text(fdf.read_text().replace('paganiPkg', 'oneplus13tPkg'))
+db.write_text(db.read_text().replace('"paganiPkg"', '"oneplus13tPkg"').replace("'pagani'", "'oneplus13t'"))
+print("patched dsc/fdf/devicebuild")
+PY
 
 # Configs: copy pagani.toml -> oneplus13t.toml (board.toml [firmware] config = oneplus13t).
 cp "$MU/Resources/Configs/pagani.toml" "$MU/Resources/Configs/oneplus13t.toml"
