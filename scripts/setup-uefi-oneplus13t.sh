@@ -105,6 +105,12 @@ def add(text, anchor, line):
     if line in text: return text
     return text.replace(anchor, anchor + "\n  " + line, 1)
 d = dsc.read_text()
+# UniXNU.inf consumes the custom class UniXNULib. Its implementation lives in
+# UniXNUPkg/Library/UniXNULib; without a [LibraryClasses] mapping EDK2 raises
+# error 4000 (instance of library class not found). The path is EDK2-relative
+# to the tree/package PACKAGES_PATH root, same as the UniXNUPkg modules below.
+for libline in ["UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf"]:
+    d = add(d, "[LibraryClasses]", libline)
 for inf, _ in mods:
     # EDK2 [Components] entries are bare INF paths; the parser treats the whole
     # line as the module path, so an "INF " prefix becomes part of the filename
