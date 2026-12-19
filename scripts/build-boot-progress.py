@@ -69,7 +69,13 @@ def main():
                     command += [value, define]
             elif not value.startswith(('-DXNU_BOOT_PROGRESS=', '-DXNU_EARLY_BOOT_PROGRESS=')):
                 command.append(value)
-        command += ['-DXNU_BOOT_PROGRESS=1', f'-DXNU_EARLY_BOOT_PROGRESS={int(early)}',
+        # Compile the archive translation units with EARLY=1 so early_boot_progress.h
+        # declares boot_progress_kernel_exception/root/panic as real function prototypes
+        # instead of expanding them to empty macros (which breaks their definitions here).
+        # The kernel side itself stays EARLY=0 (defconfig), so no early framebuffer/logo is
+        # ever drawn; the placeholder BootLogo.h above is never rendered. This only affects
+        # this standalone archive TU's macro view, not the global kernel config.
+        command += ['-DXNU_BOOT_PROGRESS=1', '-DXNU_EARLY_BOOT_PROGRESS=1',
                     '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-mgeneral-regs-only', '-fno-jump-tables',
                     '-I' + str(root / 'drivers/PaganiDarwinBoot/DarwinBootPkg/Driver'), '-I' + str(output)]
         subprocess.run(command, cwd=record['directory'], check=True)
