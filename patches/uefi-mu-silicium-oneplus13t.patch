@@ -219,3 +219,35 @@ index 99cd6975..b4499a43 100644
  [Protocols]
    gKeypadDeviceProtocolGuid           = { 0xA412C1AC, 0x0295, 0x4AE3, { 0xB5, 0x9F, 0x52, 0x23, 0x1F, 0x26, 0x55, 0x4D } }
  
+diff --git a/Silicon/Silicium/SiliciumPkg/Include/Guid/SiliciumEntryArgs.h b/Silicon/Silicium/SiliciumPkg/Include/Guid/SiliciumEntryArgs.h
+new file mode 100644
+index 0000000..db2c03f
+--- /dev/null
++++ b/Silicon/Silicium/SiliciumPkg/Include/Guid/SiliciumEntryArgs.h
+@@ -0,0 +1,26 @@
++/** @file
++  GUIDs and data structures for arguments handed over from the previous
++  boot stage into SEC, including the embedded payload left by BootShim.
++
++  Copyright (c) 2026. All rights reserved.
++  SPDX-License-Identifier: BSD-2-Clause-Patent
++**/
++
++#ifndef SILICIUM_ENTRY_ARGS_H_
++#define SILICIUM_ENTRY_ARGS_H_
++
++#include <Uefi/UefiBaseType.h>
++
++//
++// HOB describing the embedded payload appended after the UEFI FD by BootShim.
++// Consumed by DXE drivers to locate the iOS payload image in the "Kernel" region.
++//
++typedef struct {
++  UINT64  Base;
++  UINT64  Size;
++} EMBEDDED_PAYLOAD_HOB;
++
++extern EFI_GUID  gSiliciumEntryArgHobGuid;
++extern EFI_GUID  gSiliciumEmbeddedPayloadHobGuid;
++
++#endif
