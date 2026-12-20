@@ -59,7 +59,7 @@ git -C "$MU" submodule update --init --depth 1 \
 
 echo "== Apply the OnePlus 13T handoff patch (BootShim/SEC/PlatformBootManager) =="
 if [ -n "$UEFI_PATCH" ] && [ -f "$UEFI_PATCH" ]; then
-  git -C "$MU" apply "$UEFI_PATCH" && echo "uefi patch applied" || echo "WARNING: uefi patch failed to apply"
+  git -C "$MU" apply --ignore-whitespace "$UEFI_PATCH" && echo "uefi patch applied" || { echo "::error::uefi patch failed to apply (CRLF vs LF mismatch is handled by --ignore-whitespace)"; exit 1; }
 fi
 
 # board.toml [firmware].patches applies Resources/MuPatches/OnePlus13T.patch to
