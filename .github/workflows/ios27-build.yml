@@ -132,7 +132,7 @@ jobs:
 
       - name: Build payload
         id: payload
-        run: python3 ./unixnu build payload --uefi "$UNIXNU_UEFI"
+        run: python3 ./unixnu build payload --uefi "$UNIXNU_UEFI" --unique-chip-id 0x504B5831313031
 
       - name: Pack boot.img
         id: bootimg
