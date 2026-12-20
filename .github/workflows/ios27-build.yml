@@ -132,15 +132,15 @@ jobs:
 
       - name: Build payload
         id: payload
-        # Bring-up identity: unique-chip-id is a nonzero u64 platform seed carried in
-        # the FDT (not hardware-bound). It is deliberately not stored in any repo;
-        # a fixed value lets the first image boot. Data seed is deferred: the defconfig
-        # sets OWNER_DATA_MOUNT=n so the payload does not require a .dbr seed yet.
-        run: python3 ./unixnu build payload --uefi "$UNIXNU_UEFI" --unique-chip-id 0x504B5831313031
+        run: python3 ./unixnu build payload --uefi "$UNIXNU_UEFI"
 
       - name: Pack boot.img
         id: bootimg
-        run: python3 ./unixnu bootimg --uefi "$UNIXNU_UEFI"
+        run: |
+          DTB=$(find out -path '*/device-tree/hardware.dtb' -type f | head -1)
+          test -n "$DTB" || { echo "::error::hardware.dtb not found; device-tree step did not run"; exit 1; }
+          echo "using dtb: $DTB"
+          python3 ./unixnu bootimg --uefi "$UNIXNU_UEFI" --dtb "$DTB"
 
       - name: Collect logs
         if: always()
