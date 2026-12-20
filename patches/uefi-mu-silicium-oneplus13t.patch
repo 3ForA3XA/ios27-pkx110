@@ -221,10 +221,10 @@ index 99cd6975..b4499a43 100644
  
 diff --git a/Silicon/Silicium/SiliciumPkg/Include/Guid/SiliciumEntryArgs.h b/Silicon/Silicium/SiliciumPkg/Include/Guid/SiliciumEntryArgs.h
 new file mode 100644
-index 0000000..db2c03f
+index 0000000..0625c6c
 --- /dev/null
 +++ b/Silicon/Silicium/SiliciumPkg/Include/Guid/SiliciumEntryArgs.h
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,32 @@
 +/** @file
 +  GUIDs and data structures for arguments handed over from the previous
 +  boot stage into SEC, including the embedded payload left by BootShim.
@@ -237,6 +237,12 @@ index 0000000..db2c03f
 +#define SILICIUM_ENTRY_ARGS_H_
 +
 +#include <Uefi/UefiBaseType.h>
++
++//
++// Magic BootShim places in x3 when an embedded payload follows the UEFI FD.
++// Must match EMBEDDED_PAYLOAD_MAGIC in BootShim/BootShim.S ("UNXPAYLD").
++//
++#define EMBEDDED_PAYLOAD_MAGIC  0x444C594150584E55ULL
 +
 +//
 +// HOB describing the embedded payload appended after the UEFI FD by BootShim.
